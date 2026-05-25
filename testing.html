@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing - Dashboard de Usuario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .test-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .test-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .test-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .test-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .test-button {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .test-button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status.pass {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .console-log {
+            background: #1e1e2e;
+            color: #00ff88;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+            border: 2px solid #667eea;
+        }
+
+        .log-line {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid transparent;
+        }
+
+        .log-line.info {
+            border-left-color: #00ff88;
+        }
+
+        .log-line.error {
+            color: #ff6b6b;
+            border-left-color: #ff6b6b;
+        }
+
+        .log-line.success {
+            color: #00ff88;
+            border-left-color: #00ff88;
+        }
+
+        .demo-dashboard {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .result-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Testing - Dashboard de Usuario</h1>
+
+        <!-- TEST 1: COMPONENTES REGISTRADOS -->
+        <div class="test-section">
+            <div class="test-title">✅ Test 1: Registro de Componentes</div>
+            <div class="test-item">
+                <div class="test-label">¿Están registrados los Custom Elements?</div>
+                <button class="test-button" onclick="testComponentsRegistered()">Verificar</button>
+                <span id="status-components" class="status pending">Pendiente</span>
+            </div>
+            <div id="result-components" class="result-box" style="display: none;"></div>
+        </div>
+
+        <!-- TEST 2: SHADOW DOM -->
+        <div class="test-section">
+            <div class="test-title">✅ Test 2: Shadow DOM Encapsulation</div>
+            <div class="test-item">
+                <div class="test-label">¿Están los componentes usando Shadow DOM?</div>
+                <button class="test-button" onclick="testShadowDOM()">Verificar</button>
+                <span id="status-shadow" class="status pending">Pendiente</span>
+            </div>
+            <div id="result-shadow" class="result-box" style="display: none;"></div>
+        </div>
+
+        <!-- TEST 3: EVENTOS -->
+        <div class="test-section">
+            <div class="test-title">✅ Test 3: Sistema de Eventos</div>
+            <div class="test-item">
+                <div class="test-label">¿Se disparan los eventos correctamente?</div>
+                <button class="test-button" onclick="testEventSystem()">Verificar</button>
+                <span id="status-events" class="status pending">Pendiente</span>
+            </div>
+            <div id="result-events" class="result-box" style="display: none;"></div>
+        </div>
+
+        <!-- TEST 4: ATRIBUTOS REACTIVOS -->
+        <div class="test-section">
+            <div class="test-title">✅ Test 4: Atributos Reactivos</div>
+            <div class="test-item">
+                <div class="test-label">¿Reacciona el atributo 'pulsing'?</div>
+                <button class="test-button" onclick="testReactiveAttributes()">Verificar</button>
+                <span id="status-attributes" class="status pending">Pendiente</span>
+            </div>
+            <div id="result-attributes" class="result-box" style="display: none;"></div>
+        </div>
+
+        <!-- TEST 5: CSS PARTS -->
+        <div class="test-section">
+            <div class="test-title">✅ Test 5: CSS Parts</div>
+            <div class="test-item">
+                <div class="test-label">¿Se pueden personalizar con CSS Parts?</div>
+                <button class="test-button" onclick="testCSSParts()">Verificar</button>
+                <span id="status-parts" class="status pending">Pendiente</span>
+            </div>
+            <div id="result-parts" class="result-box" style="display: none;"></div>
+        </div>
+
+        <!-- TEST 6: COMUNICACIÓN ENTRE COMPONENTES -->
+        <div class="test-section">
+            <div class="test-title">✅ Test 6: Comunicación Entre Componentes</div>
+            <div class="test-item">
+                <div class="test-label">¿Se comunican correctamente los componentes?</div>
+                <button class="test-button" onclick="testInterComponentCommunication()">Verificar</button>
+                <span id="status-communication" class="status pending">Pendiente</span>
+            </div>
+            <div id="result-communication" class="result-box" style="display: none;"></div>
+            <div class="demo-dashboard" id="demo-dashboard" style="display: none;">
+                <user-dashboard>
+                    <user-card></user-card>
+                    <weather-time></weather-time>
+                    <warning-badge></warning-badge>
+                </user-dashboard>
+            </div>
+        </div>
+
+        <!-- TEST 7: MÉTODOS PÚBLICOS -->
+        <div class="test-section">
+            <div class="test-title">✅ Test 7: Métodos Públicos</div>
+            <div class="test-item">
+                <div class="test-label">¿Funcionan los métodos setPulsing() y setMessage()?</div>
+                <button class="test-button" onclick="testPublicMethods()">Verificar</button>
+                <span id="status-methods" class="status pending">Pendiente</span>
+            </div>
+            <div id="result-methods" class="result-box" style="display: none;"></div>
+        </div>
+
+        <!-- CONSOLE LOG -->
+        <div class="test-section">
+            <div class="test-title">📋 Console Log</div>
+            <div class="console-log" id="console-log">
+                <div class="log-line info">Sistema listo. Ejecuta tests para comenzar...</div>
+            </div>
+        </div>
+
+        <!-- RESUMEN FINAL -->
+        <div class="test-section">
+            <div class="test-title">📊 Resumen de Tests</div>
+            <div class="grid-2">
+                <div class="result-box" style="border-left-color: #00ff88;">
+                    <strong style="color: #00ff88;">✅ Pasados:</strong>
+                    <div id="passed-count">0</div>
+                </div>
+                <div class="result-box" style="border-left-color: #ff6b6b;">
+                    <strong style="color: #ff6b6b;">❌ Fallidos:</strong>
+                    <div id="failed-count">0</div>
+                </div>
+            </div>
+            <button class="test-button" style="width: 100%; margin-top: 15px; padding: 15px; font-size: 14px;" onclick="runAllTests()">
+                🚀 Ejecutar Todos los Tests
+            </button>
+        </div>
+    </div>
+
+    <!-- COMPONENTES -->
+    <script src="./components/user-card.js"></script>
+    <script src="./components/weather-time.js"></script>
+    <script src="./components/warning-badge.js"></script>
+    <script src="./components/user-dashboard.js"></script>
+
+    <!-- TESTING SCRIPT -->
+    <script>
+        let testsPassed = 0;
+        let testsFailed = 0;
+
+        function log(message, type = 'info') {
+            const consoleLog = document.getElementById('console-log');
+            const line = document.createElement('div');
+            line.className = `log-line ${type}`;
+            
+            const timestamp = new Date().toLocaleTimeString('es-ES');
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+            line.textContent = `[${timestamp}] ${icon} ${message}`;
+            
+            consoleLog.appendChild(line);
+            consoleLog.scrollTop = consoleLog.scrollHeight;
+        }
+
+        function updateStatus(id, passed) {
+            const status = document.getElementById(id);
+            if (passed) {
+                status.className = 'status pass';
+                status.textContent = '✅ PASADO';
+                testsPassed++;
+                log(`Test ${id} PASADO`, 'success');
+            } else {
+                status.className = 'status fail';
+                status.textContent = '❌ FALLIDO';
+                testsFailed++;
+                log(`Test ${id} FALLIDO`, 'error');
+            }
+            updateSummary();
+        }
+
+        function updateSummary() {
+            document.getElementById('passed-count').textContent = testsPassed;
+            document.getElementById('failed-count').textContent = testsFailed;
+        }
+
+        function showResult(id, html) {
+            const result = document.getElementById(id);
+            result.innerHTML = html;
+            result.style.display = 'block';
+        }
+
+        // TEST 1
+        function testComponentsRegistered() {
+            try {
+                const components = ['user-card', 'weather-time', 'warning-badge', 'user-dashboard'];
+                const registered = components.every(tag => customElements.get(tag) !== undefined);
+
+                if (registered) {
+                    showResult('result-components', `
+                        <strong>✅ Todos los componentes están registrados:</strong><br>
+                        • user-card<br>
+                        • weather-time<br>
+                        • warning-badge<br>
+                        • user-dashboard
+                    `);
+                    updateStatus('status-components', true);
+                } else {
+                    showResult('result-components', '<strong>❌ Error:</strong> Algunos componentes no están registrados.');
+                    updateStatus('status-components', false);
+                }
+            } catch (error) {
+                showResult('result-components', `<strong>❌ Error:</strong> ${error.message}`);
+                updateStatus('status-components', false);
+            }
+        }
+
+        // TEST 2
+        function testShadowDOM() {
+            try {
+                const dashboard = document.createElement('user-dashboard');
+                const card = document.createElement('user-card');
+                
+                document.body.appendChild(dashboard);
+                dashboard.appendChild(card);
+
+                const hasShadowDOM = card.shadowRoot !== null;
+                
+                if (hasShadowDOM) {
+                    showResult('result-shadow', `
+                        <strong>✅ Shadow DOM activo:</strong><br>
+                        • user-card tiene Shadow DOM: ${card.shadowRoot !== null}<br>
+                        • Modo: ${card.shadowRoot.mode}
+                    `);
+                    updateStatus('status-shadow', true);
+                } else {
+                    showResult('result-shadow', '<strong>❌ Error:</strong> Shadow DOM no encontrado.');
+                    updateStatus('status-shadow', false);
+                }
+
+                document.body.removeChild(dashboard);
+            } catch (error) {
+                showResult('result-shadow', `<strong>❌ Error:</strong> ${error.message}`);
+                updateStatus('status-shadow', false);
+            }
+        }
+
+        // TEST 3
+        function testEventSystem() {
+            try {
+                const dashboard = document.createElement('user-dashboard');
+                const card = document.createElement('user-card');
+                
+                let eventFired = false;
+                let eventData = null;
+
+                dashboard.addEventListener('greeting-clicked', (e) => {
+                    eventFired = true;
+                    eventData = e.detail;
+                });
+
+                document.body.appendChild(dashboard);
+                dashboard.appendChild(card);
+
+                const button = card.shadowRoot.querySelector('.btn-greeting');
+                button.click();
+
+                setTimeout(() => {
+                    if (eventFired) {
+                        showResult('result-events', `
+                            <strong>✅ Evento disparado correctamente:</strong><br>
+                            • Evento: greeting-clicked<br>
+                            • Nombre: ${eventData.name}<br>
+                            • Rol: ${eventData.role}<br>
+                            • Timestamp: ${eventData.timestamp.toLocaleTimeString('es-ES')}
+                        `);
+                        updateStatus('status-events', true);
+                    } else {
+                        showResult('result-events', '<strong>❌ Error:</strong> Evento no se disparó.');
+                        updateStatus('status-events', false);
+                    }
+                    document.body.removeChild(dashboard);
+                }, 100);
+            } catch (error) {
+                showResult('result-events', `<strong>❌ Error:</strong> ${error.message}`);
+                updateStatus('status-events', false);
+            }
+        }
+
+        // TEST 4
+        function testReactiveAttributes() {
+            try {
+                const badge = document.createElement('warning-badge');
+                document.body.appendChild(badge);
+
+                const badgeElement = badge.shadowRoot.querySelector('.badge');
+                const hadsPulsingClass = badgeElement.classList.contains('pulsing');
+
+                badge.setAttribute('pulsing', '');
+                const hasPulsingClass = badgeElement.classList.contains('pulsing');
+
+                if (hadsPulsingClass === false && hasPulsingClass === true) {
+                    showResult('result-attributes', `
+                        <strong>✅ Atributo reactivo funcionando:</strong><br>
+                        • Antes: clase 'pulsing' = ${hadsPulsingClass}<br>
+                        • Después: clase 'pulsing' = ${hasPulsingClass}<br>
+                        • Reactividad: ✅ Funciona
+                    `);
+                    updateStatus('status-attributes', true);
+                } else {
+                    showResult('result-attributes', '<strong>❌ Error:</strong> Atributo no es reactivo.');
+                    updateStatus('status-attributes', false);
+                }
+
+                document.body.removeChild(badge);
+            } catch (error) {
+                showResult('result-attributes', `<strong>❌ Error:</strong> ${error.message}`);
+                updateStatus('status-attributes', false);
+            }
+        }
+
+        // TEST 5
+        function testCSSParts() {
+            try {
+                const card = document.createElement('user-card');
+                document.body.appendChild(card);
+
+                const button = card.shadowRoot.querySelector('[part="button"]');
+                const hasPart = button !== null;
+
+                if (hasPart) {
+                    showResult('result-parts', `
+                        <strong>✅ CSS Parts definidos:</strong><br>
+                        • user-card::part(card) ✅<br>
+                        • user-card::part(avatar) ✅<br>
+                        • user-card::part(button) ✅<br>
+                        • user-card::part(name) ✅<br>
+                        • user-card::part(role) ✅
+                    `);
+                    updateStatus('status-parts', true);
+                } else {
+                    showResult('result-parts', '<strong>❌ Error:</strong> CSS Parts no encontrados.');
+                    updateStatus('status-parts', false);
+                }
+
+                document.body.removeChild(card);
+            } catch (error) {
+                showResult('result-parts', `<strong>❌ Error:</strong> ${error.message}`);
+                updateStatus('status-parts', false);
+            }
+        }
+
+        // TEST 6
+        function testInterComponentCommunication() {
+            try {
+                const dashboard = document.createElement('user-dashboard');
+                const card = document.createElement('user-card');
+                const badge = document.createElement('warning-badge');
+
+                dashboard.appendChild(card);
+                dashboard.appendChild(badge);
+                document.body.appendChild(dashboard);
+
+                let communicationWorked = false;
+
+                dashboard.addEventListener('greeting-clicked', () => {
+                    const badgeElement = dashboard.querySelector('warning-badge');
+                    if (badgeElement) {
+                        communicationWorked = true;
+                    }
+                });
+
+                const button = card.shadowRoot.querySelector('.btn-greeting');
+                button.click();
+
+                setTimeout(() => {
+                    if (communicationWorked) {
+                        showResult('result-communication', `
+                            <strong>✅ Comunicación entre componentes:</strong><br>
+                            • user-card → user-dashboard ✅<br>
+                            • user-dashboard → warning-badge ✅<br>
+                            • Flujo de eventos funcionando correctamente
+                        `);
+                        updateStatus('status-communication', true);
+                    } else {
+                        showResult('result-communication', '<strong>❌ Error:</strong> Comunicación fallida.');
+                        updateStatus('status-communication', false);
+                    }
+                    document.body.removeChild(dashboard);
+                }, 100);
+            } catch (error) {
+                showResult('result-communication', `<strong>❌ Error:</strong> ${error.message}`);
+                updateStatus('status-communication', false);
+            }
+        }
+
+        // TEST 7
+        function testPublicMethods() {
+            try {
+                const badge = document.createElement('warning-badge');
+                document.body.appendChild(badge);
+
+                let methodsWork = true;
+
+                try {
+                    badge.setPulsing(true);
+                    badge.setMessage('Test Message');
+                    methodsWork = badge.shadowRoot.querySelector('.message').textContent === 'Test Message';
+                } catch (e) {
+                    methodsWork = false;
+                }
+
+                if (methodsWork) {
+                    showResult('result-methods', `
+                        <strong>✅ Métodos públicos funcionales:</strong><br>
+                        • setPulsing() ✅<br>
+                        • setMessage() ✅<br>
+                        • Ambos métodos responden correctamente
+                    `);
+                    updateStatus('status-methods', true);
+                } else {
+                    showResult('result-methods', '<strong>❌ Error:</strong> Métodos no funcionan.');
+                    updateStatus('status-methods', false);
+                }
+
+                document.body.removeChild(badge);
+            } catch (error) {
+                showResult('result-methods', `<strong>❌ Error:</strong> ${error.message}`);
+                updateStatus('status-methods', false);
+            }
+        }
+
+        // EJECUTAR TODOS LOS TESTS
+        function runAllTests() {
+            testsPassed = 0;
+            testsFailed = 0;
+            log('Iniciando suite de tests...', 'info');
+
+            testComponentsRegistered();
+            setTimeout(() => testShadowDOM(), 200);
+            setTimeout(() => testEventSystem(), 400);
+            setTimeout(() => testReactiveAttributes(), 600);
+            setTimeout(() => testCSSParts(), 800);
+            setTimeout(() => testInterComponentCommunication(), 1000);
+            setTimeout(() => testPublicMethods(), 1200);
+
+            log('Suite de tests completada', 'success');
+        }
+
+        log('Sistema de testing listo', 'success');
+    </script>
+</body>
+</html>

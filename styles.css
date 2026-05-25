@@ -1,0 +1,63 @@
+/* 
+   CUSTOMIZACIÓN AVANZADA CON CSS PARTS
+   ====================================
+   
+   Los CSS ::part() permiten estilizar elementos específicos 
+   dentro del Shadow DOM desde fuera del componente.
+*/
+
+/* Personalizar el card del user-card */
+user-card::part(card) {
+    border-left: 4px solid #667eea;
+}
+
+user-card::part(avatar) {
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+user-card::part(button) {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+user-card::part(button):hover {
+    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+}
+
+/* Personalizar el weather-card */
+weather-time::part(weather-card) {
+    border-left: 4px solid #4ecdc4;
+}
+
+weather-time::part(location-name) {
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Personalizar el warning-badge */
+warning-badge::part(badge) {
+    border-radius: 12px;
+    font-size: 15px;
+    padding: 18px 30px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ejemplos de temas alternativos que puedes usar */
+
+/* TEMA OSCURO */
+:root.dark-theme user-card::part(card) {
+    background: #1e1e2e;
+    color: #fff;
+}
+
+/* TEMA COMPACTO */
+:root.compact user-card::part(card) {
+    padding: 15px;
+}
+
+:root.compact weather-time::part(weather-card) {
+    padding: 15px;
+}

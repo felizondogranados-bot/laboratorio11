@@ -1,0 +1,35 @@
+{
+  "name": "laboratorio11-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard con Web Components optimizado para rendimiento",
+  "main": "lighthouse-test.js",
+  "scripts": {
+    "start": "http-server -p 8080 -c-1",
+    "start:prod": "http-server -p 8080 -g",
+    "test:lighthouse": "node lighthouse-test.js",
+    "test:lighthouse:optimizado": "node lighthouse-test.js http://localhost:8080/index-optimizado.html",
+    "test:lighthouse:ejemplos": "node lighthouse-test.js http://localhost:8080/ejemplos.html",
+    "minify:css": "csso styles.css -o styles.min.css",
+    "minify:js": "terser components/user-card.js -o components/user-card.min.js && terser components/weather-time.js -o components/weather-time.min.js && terser components/warning-badge.js -o components/warning-badge.min.js && terser components/user-dashboard.js -o components/user-dashboard.min.js",
+    "compress:images": "imagemin src/**/*.{jpg,png,gif} --out-dir=dist/images",
+    "serve": "http-server",
+    "build": "npm run minify:css && npm run minify:js",
+    "test": "npm run start & sleep 2 && npm run test:lighthouse"
+  },
+  "keywords": [
+    "web-components",
+    "lighthouse",
+    "performance",
+    "optimization"
+  ],
+  "author": "Laboratorio 11",
+  "license": "MIT",
+  "devDependencies": {
+    "lighthouse": "^11.0.0",
+    "chrome-launcher": "^1.1.0",
+    "csso-cli": "^4.0.0",
+    "terser": "^5.0.0",
+    "imagemin-cli": "^7.0.0",
+    "http-server": "^14.0.0"
+  }
+}
